@@ -14,12 +14,14 @@ Web API for ToDoApp. Project init and backend.
 
 ### Materials
 
+All materials in stories\demo-01
+
 | Material | Link |
 | --- | --- |
 | Readme | [stories/demo-01/readme.md](stories/demo-01/readme.md) |
 | Slides | [stories/demo-01/slides.png](stories/demo-01/slides.png) |
 | Text | [stories/demo-01/one-api-four-backends.md](stories/demo-01/one-api-four-backends.md) |
-| Excalidraw | [stories/demo-01/TodoWebAPI Demo.excalidraw](stories/demo-01/TodoWebAPI%20Demo.excalidraw) |
+| Excalidraw | [stories/demo-01/TodoWebAPI Demo.excalidraw](stories/demo-01/TodoWebAPI-Demo.excalidraw) |
 
 ### Demo 02
 
@@ -31,11 +33,11 @@ ToDo App. UIs, frontend for ToDo app.
 Part 3 of 4
 ToDo App. Infrastructure and deployment locally.
 
-### Demo 4
+### Demo 04
 
 Part 4 of 4
 Kubernetes cluster in AWS.
 
-### Demo 5
+### Demo 05
 
 Content management.
