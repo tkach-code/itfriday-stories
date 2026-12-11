@@ -12,11 +12,14 @@ Part 1 of 4
 ToDo App.
 Web API for ToDoApp. Project init and backend.
 
-Maretials:
-[Readme](stories/demo-01/readme.md)
-[Slides preview](stories/demo-01/slides.png)
-[Text](stories\demo-01\one-api-four-backends.md)
-[Excalidraw](stories\demo-01\TodoWebAPI Demo.excalidraw)
+### Materials
+
+| Material | Link |
+| --- | --- |
+| Readme | [stories/demo-01/readme.md](stories/demo-01/readme.md) |
+| Slides | [stories/demo-01/slides.png](stories/demo-01/slides.png) |
+| Text | [stories/demo-01/one-api-four-backends.md](stories/demo-01/one-api-four-backends.md) |
+| Excalidraw | [stories/demo-01/TodoWebAPI Demo.excalidraw](stories/demo-01/TodoWebAPI%20Demo.excalidraw) |
 
 ### Demo 02
 
