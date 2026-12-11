@@ -3,6 +3,7 @@
 Teaching material for an introductory backend-development class, built on this repository. One small Todo API, built four times (C#, TypeScript, Go and Rust), so alike that a client cannot tell which one answered. Comparing the four shows students what backend engineering decisions are, and why the same decision looks different on each platform.
 
 **Contents:**
+
 - [The 10-minute tour](#the-10-minute-tour)
 - [Architecture at a glance](#architecture-at-a-glance)
 - [Life of one request](#life-of-one-request)
@@ -17,7 +18,8 @@ Teaching material for an introductory backend-development class, built on this r
 
 The big idea: an API is a promise, not a program. Write the promise down once, then any number of programs can keep it, and a test suite can prove they do.
 
-**What the system does.** It stores todo items. A client can do the classic CRUD set, the core of most business backends:
+What the system does? It stores todo items. A client can do the classic CRUD set, the core of most business backends:
+
 - list them page by page
 - read one
 - create one
@@ -25,7 +27,7 @@ The big idea: an API is a promise, not a program. Write the promise down once, t
 - change part of one (PATCH)
 - delete one
 
-**What makes it a teaching project.** The same API is written four times, by the rules of four different ecosystems:
+What makes it a teaching project? The same API is written four times, by the rules of four different ecosystems:
 
 | Backend | Language | Web framework | Database access |
 | --- | --- | --- | --- |
@@ -36,15 +38,8 @@ The big idea: an API is a promise, not a program. Write the promise down once, t
 
 A gateway (Kong) sits in front and sends each request to the next backend in turn. Every response carries an `X-Backend` header naming who answered. Apart from that header, the four answers have exactly the same shape.
 
-**A suggested 10 minutes in class**
+Running it? With Docker and Make installed:
 
-1. **Minute 0–2:** show the architecture diagram below and state the big idea.
-2. **Minute 2–4:** run the same `GET /api/v1/todos` five times through the gateway. Watch `X-Backend` change while the body stays the same.
-3. **Minute 4–6:** walk through one request (the sequence diagram) and the layers inside a backend.
-4. **Minute 6–9:** pick two backends from the comparison table and ask the class which they would choose, and why.
-5. **Minute 9–10:** hand out one discussion question for next time.
-
-**Running it.** With Docker and Make installed:
 - `make up` starts everything.
 - `http://localhost:8000/docs` opens Swagger UI. The demo API key is `demo-api-key`.
 - `make test-contract` runs the shared test suite through the gateway.
@@ -74,6 +69,7 @@ flowchart LR
 ## Life of one request
 
 Each layer rejects what it is responsible for, as early as possible:
+
 - Kong rejects a missing key (401) without waking a backend.
 - The HTTP layer rejects bad data (422) before the database is touched.
 - Only a fully valid request reaches `INSERT`.
@@ -133,7 +129,7 @@ Only .NET's compiler stops a layer from using the wrong neighbour. In the other 
 
 ## Engineering decisions, component by component
 
-Every decision below had a real alternative. Each row says what was chosen, why, and what it costs: the cost column is where the class discussion is. The formal records are in [`docs/adr/`](../adr).
+Every decision below had a real alternative. Each row says what was chosen, why, and what it costs: the cost column is where the class discussion is.
 
 ### 1. The contract ([`contract/openapi.yaml`](../../contract/openapi.yaml))
 
@@ -232,6 +228,7 @@ All four pass the same 126-request contract suite, yet they reach it in very dif
 | Build on a developer laptop | Fast | No build step at all | Fast | Slow first build; this project builds it in a container |
 
 Two patterns to point out:
+
 - **Go and Rust compile to a single file**, so their images are 10 to 20 times smaller.
 - **Node needs no build step at all**, but pays for it in image size, and its types are checked only before it runs, never while it runs.
 
@@ -241,13 +238,13 @@ No backend won outright. Each is strongest exactly where another is weakest, whi
 
 ### dotnet (C#, ASP.NET Core): [`dotnet/README.md`](../../dotnet/README.md)
 
-**Good**
+Good:
 
 - **The most "batteries included":** routing, OpenAPI generation, a validation library, logging and dependency injection all come from one well-documented platform.
 - **Early error checking:** the compiler plus code analyzers (turned into errors) catch many mistakes before the code runs.
 - **Enforced layers:** Clean Architecture maps naturally onto separate projects, and the compiler then enforces which layer may use which.
 
-**Bad**
+Bad:
 
 - **Defaults to switch off:** meeting an exact contract meant overriding 7-digit timestamps, `\u`-escaped emoji, ignored trailing slashes, and bodyless 404/405 responses.
 - **UTF-16 lengths:** `string.Length` counts UTF-16 units, so a 200-emoji title counts as 400 characters.
@@ -255,13 +252,13 @@ No backend won outright. Each is strongest exactly where another is weakest, whi
 
 ### node (TypeScript, Fastify): [`node/README.md`](../../node/README.md)
 
-**Good**
+Good:
 
 - **Fastest to start, shortest code** (967 lines). Node 26 runs TypeScript directly, so there is no build step.
 - **PATCH for free:** JavaScript's `undefined` vs `null` gives "left out" vs "cleared" without extra types.
 - **Modern built-ins** (`crypto.randomUUIDv7()`, `Temporal` dates) replaced whole libraries.
 
-**Bad**
+Bad:
 
 - **Types are checked before running, not while running**, so wrong data from outside still needs runtime checks.
 - **Surprises in the language itself:**
@@ -273,13 +270,13 @@ No backend won outright. Each is strongest exactly where another is weakest, whi
 
 ### go (standard library, sqlc): [`go/README.md`](../../go/README.md)
 
-**Good**
+Good:
 
 - **Very little magic:** plain functions, a standard-library router, two dependencies. Easy to read top to bottom.
 - **Typed SQL you write yourself:** sqlc turns hand-written SQL into typed Go code, so you keep full control of the SQL and still get type safety.
 - **Small and robust:** a 26 MB image holding one static binary, quick builds, and it recovered from a database restart with no extra code.
 
-**Bad**
+Bad:
 
 - **Verbose:** every error is checked by hand (`if err != nil`), and there is no built-in "optional" type, so PATCH needed a custom one.
 - **A hand-written OpenAPI document:** there is no standard way to generate one from code, so this backend's document can drift.
@@ -290,13 +287,13 @@ No backend won outright. Each is strongest exactly where another is weakest, whi
 
 ### rust (axum, sqlx): [`rust/README.md`](../../rust/README.md)
 
-**Good**
+Good:
 
 - **The strongest compile-time guarantees:** sqlx checks every SQL query against the real table while compiling, and the type system makes "left out" vs "null" explicit.
 - **The smallest and fastest artifact:** a 12 MB image, one static binary.
 - **Rules met by default:** the standard library already gave the contract's key order, Unicode trimming and code-point length.
 
-**Bad**
+Bad:
 
 - **The steepest learning curve, and the most dependencies** (15 crates), even though the code is about as long as the others.
 - **Slow first builds and a fragile toolchain setup:** on the Windows machine used here it couldn't build native crates, so all Rust builds run in a Linux container.
