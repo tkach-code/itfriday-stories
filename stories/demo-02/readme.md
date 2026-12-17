@@ -14,3 +14,4 @@ Demo of todo in Rust
 
 Demo of draw app as a complete example.
 
+Proposition to apply to all Frontend jobs, watch high level intros to React, Angular, Vue. Be frontend agnostic.
