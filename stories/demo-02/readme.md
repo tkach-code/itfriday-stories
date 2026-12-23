@@ -51,6 +51,7 @@ Demo of vanila-js app
 ```bash
 cd apps/vanilla-js
 npm run dev
+npm run test:e2e
 ```
 
 docs\education\vanilla-js.md
@@ -67,6 +68,7 @@ Demo of todo in Rust with Leptos.
 cd apps/leptos
 cargo install --locked trunk
 trunk serve
+npm run test:e2e
 ```
 
 docs\education\leptos.md
