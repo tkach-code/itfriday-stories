@@ -71,6 +71,8 @@ trunk serve
 
 docs\education\leptos.md
 
+[Leptos book](https://book.leptos.dev/)
+
 #### Step 6
 
 Run all in docker compose
@@ -88,6 +90,6 @@ Demo of draw app as a complete example.
 
 #### Step 8
 
-Proposition to apply to all Frontend jobs.
-Watch high level intros to React, Angular, Vue, ...whatever.
-Be Frontend agnostic.
+- Proposition to apply to all Frontend jobs.
+- Watch high level intros to React, Angular, Vue, ...whatever.
+- Be Frontend agnostic.
