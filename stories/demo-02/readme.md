@@ -63,9 +63,22 @@ Demo of simple Leptos app [RefLeptosDemo](https://github.com/tkach-code/RefLepto
 
 Demo of todo in Rust with Leptos.
 
+```bash
+cd apps/leptos
+cargo install --locked trunk
+trunk serve
+```
+
+docs\education\leptos.md
+
 #### Step 6
 
 Run all in docker compose
+
+```bash
+make up
+make down
+```
 
 #### Step 7
 
