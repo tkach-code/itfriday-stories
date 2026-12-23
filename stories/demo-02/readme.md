@@ -84,8 +84,10 @@ make down
 
 Demo of draw app as a complete example.
 
+[RefTasks](https://github.com/tkach-code/RefTasks)
+
 #### Step 8
 
 Proposition to apply to all Frontend jobs.
-Watch high level intros to React, Angular, Vue.
-Be frontend agnostic.
+Watch high level intros to React, Angular, Vue, ...whatever.
+Be Frontend agnostic.
