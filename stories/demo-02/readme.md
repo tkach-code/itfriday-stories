@@ -84,6 +84,17 @@ make up
 make down
 ```
 
+Live draw:
+
+1. User, has / had problem to store todo item.
+2. Couple UIs, SSR, CSR. View, model, data access.
+3. BFF, aggregator.
+4. Gateway, auth, logging, load balancer.
+5. Backends. Domain, transport, data access.
+6. Database. Postgres, Mongo, Text files.
+
+All modular, all replaceable, all connectable.
+
 #### Step 7
 
 Demo of draw app as a complete example.
@@ -95,3 +106,9 @@ Demo of draw app as a complete example.
 - Proposition to apply to all Frontend jobs.
 - Watch high level intros to React, Angular, Vue, ...whatever.
 - Be Frontend agnostic.
+
+#### Step 9
+
+Next... It works on my machine. Create deploy packages, create simple deployments for docker runtime, create local K8S deployments.
+
+Next, Next... Deploy to clouds, EKS, Terraform.
