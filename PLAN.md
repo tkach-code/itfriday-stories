@@ -12,7 +12,7 @@ Part 1 of 4
 ToDo App.
 Web API for ToDoApp. Project init and backend.
 
-### Materials
+#### Materials
 
 All materials in stories\demo-01
 
@@ -27,6 +27,16 @@ All materials in stories\demo-01
 
 Part 2 of 4
 ToDo App. UIs, frontend for ToDo app.
+
+#### Materials
+
+All materials in stories\demo-02
+
+| Material | Link |
+| --- | --- |
+| Readme | [stories/demo-02/readme.md](stories/demo-02/readme.md) |
+| Slides | [stories/demo-02/slides.png](stories/demo-02/slides.png) |
+| Excalidraw | [stories/demo-02/TodoWebUI-Demo.excalidraw](stories/demo-02/TodoWebUI-Demo.excalidraw) |
 
 ### Demo 03
 

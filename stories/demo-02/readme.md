@@ -1,17 +1,78 @@
 # ToDo App UI
 
+## Description
+
 Demo frontend build with openapi spec. Run in docker. Two versions: vanila js and leptos.
-https://github.com/tkach-code/RefTodoUI
+[RefTodoUI](https://github.com/tkach-code/RefTodoUI)
 
 Demos are in my draw app.
 
+### Steps
+
+Go with slides using Excalidraw
+stories\demo-02\*.excalidraw 
+
+#### Step 1
+
+ToDo API.
+Make overview of previous demo-01. Start backend stack.
+
+In backend folder
+```bash
+make up
+make test-smoke
+```
+
+Swagger [doc](http://localhost:8000/docs)
+
+#### Step 2
+
 Start with BFF
+
+```bash
+cd bff
+npm install
+npm run dev
+npm test
+```
+
+BFF listening on http://localhost:3000
+
+BFF forwards requests to GW
+curl localhost:3000/api/v1/todos
+
+BFF aggregates and reshapes requests to GW
+curl "localhost:3000/bff/todos?view=today&today=2026-12-11"
+
+#### Step 3
 
 Demo of vanila-js app
 
-Demo of simple Leptos app https://github.com/tkach-code/RefLeptosDemo
-Demo of todo in Rust
+```bash
+cd apps/vanilla-js
+npm run dev
+```
+
+docs\education\vanilla-js.md
+
+#### Step 4
+
+Demo of simple Leptos app [RefLeptosDemo](https://github.com/tkach-code/RefLeptosDemo)
+
+#### Step 5
+
+Demo of todo in Rust with Leptos.
+
+#### Step 6
+
+Run all in docker compose
+
+#### Step 7
 
 Demo of draw app as a complete example.
 
-Proposition to apply to all Frontend jobs, watch high level intros to React, Angular, Vue. Be frontend agnostic.
+#### Step 8
+
+Proposition to apply to all Frontend jobs.
+Watch high level intros to React, Angular, Vue.
+Be frontend agnostic.
