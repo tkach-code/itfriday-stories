@@ -10,7 +10,7 @@ Demos are in my draw app.
 ### Steps
 
 Go with slides using Excalidraw
-stories\demo-02\*.excalidraw 
+stories\demo-02\TodoWebUI-Demo.excalidraw 
 
 #### Step 1
 
