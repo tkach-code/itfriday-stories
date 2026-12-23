@@ -50,4 +50,9 @@ Kubernetes cluster in AWS.
 
 ### Demo 05
 
-Content management.
+Content management and system design. From simple to complicated.
+
+### Demo 06
+
+My interview, what is expected from candidate. 
+
